@@ -5,7 +5,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
    {
-    path:'/layout',
+    path:'/',
     component:()=>import('@/views/layout/index.vue'),
     redirect:'/home',
     children:[
