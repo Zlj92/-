@@ -6,12 +6,10 @@
   import HomeProduct from './components/HomeProduct.vue'
 </script>
 <template>
-  我是home
-<div>
-
-</div>
-<HomeCategory></HomeCategory>
-<HomeBanner></HomeBanner>
+  <div class="container">
+    <HomeCategory />
+    <HomeBanner />
+  </div>
 <HomeNew></HomeNew>
 <HomeHot></HomeHot>
 <HomeProduct></HomeProduct>

@@ -9,7 +9,7 @@ const cateStore=useCateStore()
       <li v-for="item in cateStore.navList" :key="item.id">
         <RouterLink to="/">居家</RouterLink>
 
-        <RouterLink v-for="i in item.children.slice(2)" 
+        <RouterLink v-for="i in item.children.slice(0,2)" 
         :key="i.id" to="/">{{ i.name }}</RouterLink>
 
         <!-- 弹层layer位置 -->
