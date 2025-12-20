@@ -1,8 +1,7 @@
 import axios from 'axios'
 const instance = axios.create({
-  baseURL: 'https://some-domain.com/api/',
-  timeout: 1000,
-  headers: {'X-Custom-Header': 'foobar'}
+  baseURL: 'http://pcapi-xiaotuxian-front-devtest.itheima.net',
+  timeout: 5000
 })
 // 添加请求拦截器
 instance.interceptors.request.use(function (config) {

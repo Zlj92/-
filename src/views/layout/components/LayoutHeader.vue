@@ -1,5 +1,15 @@
 <script setup>
-
+import {getLayoutNav} from '@/apis/layout'
+import {ref} from 'vue'
+import { onMounted } from 'vue'
+const navList=ref([])
+const getNavList=async ()=>{
+const res =await getLayoutNav()
+navList.value=res.data.result
+}
+onMounted(()=>{
+  getNavList()
+})
 </script>
 
 <template>
@@ -11,17 +21,9 @@
       </h1>
 
       <ul class="app-header-nav">
-        <li class="home">
-          <RouterLink to="/">首页</RouterLink>
-
+        <li class="home" v-for="item in navList" :key="item.id">
+          <RouterLink to="/">{{ item.name }}</RouterLink>
         </li>
-
-        <li> <RouterLink to="/">居家</RouterLink> </li>
-
-        <li> <RouterLink to="/">美食</RouterLink> </li>
-
-        <li> <RouterLink to="/">服饰</RouterLink> </li>
-
       </ul>
 
       <div class="search">
