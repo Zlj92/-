@@ -1,15 +1,6 @@
 <script setup>
-import {getLayoutNav} from '@/apis/layout'
-import {ref} from 'vue'
-import { onMounted } from 'vue'
-const navList=ref([])
-const getNavList=async ()=>{
-const res =await getLayoutNav()
-navList.value=res.data.result
-}
-onMounted(()=>{
-  getNavList()
-})
+import {useCateStore} from '@/stores/category'
+const cateStore=useCateStore()
 </script>
 
 <template>
@@ -21,7 +12,10 @@ onMounted(()=>{
       </h1>
 
       <ul class="app-header-nav">
-        <li class="home" v-for="item in navList" :key="item.id">
+        <li class="home">
+          <RouterLink to="/">首页</RouterLink>
+        </li>
+        <li class="home" v-for="item in cateStore.navList" :key="item.id">
           <RouterLink to="/">{{ item.name }}</RouterLink>
         </li>
       </ul>
