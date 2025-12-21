@@ -16,7 +16,7 @@ const cateStore=useCateStore()
           <RouterLink to="/">首页</RouterLink>
         </li>
         <li class="home" v-for="item in cateStore.navList" :key="item.id">
-          <RouterLink to="/">{{ item.name }}</RouterLink>
+          <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
         </li>
       </ul>
 
