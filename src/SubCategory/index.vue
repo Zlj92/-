@@ -27,8 +27,13 @@ const getGoodsList=async ()=>{
   goodsList.value=res.data.result.items
 }
 onMounted(()=>{
+
   getGoodsList()
 })
+const tabChange=()=>{
+  resData.value.page=1
+  getGoodsList()
+}
 </script>
 
 <template>
@@ -50,7 +55,7 @@ onMounted(()=>{
     </div>
 
     <div class="sub-container">
-      <el-tabs>
+      <el-tabs v-model="resData.sortField" @tab-change="tabChange">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
 
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
