@@ -10,7 +10,8 @@ const router = createRouter({
     redirect:'/home',
     children:[
       {path:'/home',component:()=>import('@/views/home/index.vue')},
-      {path:'category/:id',component:()=>import('@/views/category/index.vue')}
+      {path:'category/:id',component:()=>import('@/views/category/index.vue')},
+      {path:'category/sub/:id',component:()=>import('@/SubCategory/index.vue')}
     ]
   },
    {path:'/login',component:()=>import('@/views/login/index.vue')}
