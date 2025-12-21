@@ -2,29 +2,16 @@ import '@/styles/common.scss'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-
+// 导入图片懒加载指令
+import { lazyPlugin } from './directives'
 import App from './App.vue'
 import router from './router'
-import { useIntersectionObserver } from '@vueuse/core'
 const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
+// 全局注册指令
+app.use(lazyPlugin)
 app.mount('#app')
-app.directive('img-lazy',{
-  mounted(el,binding){
-    console.log(el,binding.value)
-    const {stop}=useIntersectionObserver(
-      el,
-      ([{isIntersecting}])=>{
-        console.log(isIntersecting)
-        if(isIntersecting){
-          el.src=binding.value
-          stop()
-        }
 
-      }
-    )
-    
-  }
-})
+
