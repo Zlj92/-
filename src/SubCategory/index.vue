@@ -1,6 +1,34 @@
 <script setup>
-
-
+import {getCategoryFilterService,getGoodsListService} from '@/apis/category'
+import {ref,onMounted} from 'vue'
+import {useRoute} from 'vue-router'
+import GoodsItem from '@/views/home/components/GoodsItem.vue'
+// 渲染二级分类
+const categoryData=ref({})
+const route=useRoute()
+const getCategoryData=async ()=>{
+  const res =await getCategoryFilterService(route.params.id)
+  console.log(res)
+  categoryData.value=res.data.result
+}
+onMounted(()=>{
+  getCategoryData()
+})
+// 渲染商品列表
+const goodsList=ref([])
+const resData=ref({
+  page:1,
+  pagesize:20,
+  sortField:'publishTime'
+})
+const getGoodsList=async ()=>{
+  const res =await getGoodsListService(resData.value)
+  console.log(res)
+  goodsList.value=res.data.result.items
+}
+onMounted(()=>{
+  getGoodsList()
+})
 </script>
 
 <template>
@@ -10,10 +38,12 @@
       <el-breadcrumb separator=">">
         <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
 
-        <el-breadcrumb-item :to="{ path: '/' }">居家
+        <el-breadcrumb-item 
+        :to="{ path: `/category/${categoryData.parentId}` }">
+        {{ categoryData.parentName }}
         </el-breadcrumb-item>
 
-        <el-breadcrumb-item>居家生活用品</el-breadcrumb-item>
+        <el-breadcrumb-item>{{ categoryData.name }}</el-breadcrumb-item>
 
       </el-breadcrumb>
 
@@ -31,6 +61,9 @@
 
       <div class="body">
          <!-- 商品列表-->
+          <GoodsItem 
+          v-for="goods in goodsList" :key="goods.id" :goods="goods">
+        </GoodsItem>
       </div>
 
     </div>
