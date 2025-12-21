@@ -1,32 +1,11 @@
 <script setup>
-import { getCategoryService } from '@/apis/category'
-import{ref,onMounted} from 'vue'
-import { useRoute,onBeforeRouteUpdate } from 'vue-router'
-import {getBannerService} from '@/apis/banner'
 import GoodsItem from '@/views/home/components/GoodsItem.vue'
-const bannerList=ref([])
-const getBannerList=async()=>{
-  const res =await getBannerService({
-    distributionSite:'2'
-  })
-  bannerList.value=res.data.result
-}
-onMounted(()=>{
-  getBannerList()
-})
+import {useBanner} from '@/views/category/compoables/useBanner'
+import {useCategory} from '@/views/category/compoables/useCategory'
 
-const categoryData=ref({})
-  const route=useRoute()
-const getCategoryData=async (id=route.params.id)=>{
-  const res =await getCategoryService(id)
-  categoryData.value=res.data.result
-}
-onMounted(()=>{
-  getCategoryData()
-})
-onBeforeRouteUpdate((to)=>{
-getCategoryData(to.params.id)
-})
+const {bannerList} =useBanner()
+const {categoryData}=useCategory()
+
 </script>
 
 <template>
