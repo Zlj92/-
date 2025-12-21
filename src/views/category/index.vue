@@ -1,7 +1,7 @@
 <script setup>
 import { getCategoryService } from '@/apis/category'
 import{ref,onMounted} from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute,onBeforeRouteUpdate } from 'vue-router'
 import {getBannerService} from '@/apis/banner'
 import GoodsItem from '@/views/home/components/GoodsItem.vue'
 const bannerList=ref([])
@@ -11,16 +11,21 @@ const getBannerList=async()=>{
   })
   bannerList.value=res.data.result
 }
+onMounted(()=>{
+  getBannerList()
+})
 
 const categoryData=ref({})
-const getCategoryData=async ()=>{
   const route=useRoute()
-  const res =await getCategoryService(route.params.id)
+const getCategoryData=async (id=route.params.id)=>{
+  const res =await getCategoryService(id)
   categoryData.value=res.data.result
 }
 onMounted(()=>{
   getCategoryData()
-  getBannerList()
+})
+onBeforeRouteUpdate((to)=>{
+getCategoryData(to.params.id)
 })
 </script>
 
