@@ -1,22 +1,37 @@
 <script setup>
-
-
+import {getGoodsListService} from '@/apis/detail'
+import {onMounted,ref} from 'vue'
+import {useRoute} from 'vue-router'
+import DetailHot from './components/DetailHot.vue'
+const goodsList=ref({})
+const route=useRoute()
+const getGoodsList=async()=>{
+  const res =await getGoodsListService(route.params.id)
+  goodsList.value=res.data.result
+}
+onMounted(()=>{
+  getGoodsList()
+})
 </script>
 
 <template>
   <div class="xtx-goods-page">
-    <div class="container">
+    <div class="container" v-if="goodsList.details">
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
 
-          <el-breadcrumb-item :to="{ path: '/' }">母婴
+          <el-breadcrumb-item 
+          :to="{ path: `/category/${goodsList.categories[1].id}` }">
+          {{ goodsList.categories[1].name }}
           </el-breadcrumb-item>
 
-          <el-breadcrumb-item :to="{ path: '/' }">跑步鞋
+          <el-breadcrumb-item 
+          :to="{ path: `/category/sub/${goodsList.categories[0].id}` }">
+          {{ goodsList.categories[0].name }}
           </el-breadcrumb-item>
 
-          <el-breadcrumb-item>抓绒保暖，毛毛虫子儿童运动鞋</el-breadcrumb-item>
+          <el-breadcrumb-item>{{ goodsList.desc }}</el-breadcrumb-item>
 
         </el-breadcrumb>
 
@@ -34,7 +49,7 @@
                 <li>
                   <p>销量人气</p>
 
-                  <p> 100+ </p>
+                  <p> {{ goodsList.salesCount }} </p>
 
                   <p><i class="iconfont icon-task-filling"></i>销量人气</p>
 
@@ -43,7 +58,7 @@
                 <li>
                   <p>商品评价</p>
 
-                  <p>200+</p>
+                  <p>{{ goodsList.commentCount }}</p>
 
                   <p><i class="iconfont icon-comment-filling"></i>查看评价</p>
 
@@ -52,7 +67,7 @@
                 <li>
                   <p>收藏人气</p>
 
-                  <p>300+</p>
+                  <p>{{ goodsList.collectCount }}</p>
 
                   <p><i class="iconfont icon-favorite-filling"></i>收藏商品</p>
 
@@ -61,7 +76,7 @@
                 <li>
                   <p>品牌信息</p>
 
-                  <p>400+</p>
+                  <p>{{ goodsList.discount }}</p>
 
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
 
@@ -73,14 +88,14 @@
 
             <div class="spec">
               <!-- 商品信息区 -->
-              <p class="g-name"> 抓绒保暖，毛毛虫儿童鞋 </p>
+              <p class="g-name"> {{ goodsList.name }} </p>
 
-              <p class="g-desc">好穿 </p>
+              <p class="g-desc">{{ goodsList.desc }} </p>
 
               <p class="g-price">
-                <span>200</span>
+                <span>{{ goodsList.oldPrice }}</span>
 
-                <span> 100</span>
+                <span> {{ goodsList.price }}</span>
 
               </p>
 
@@ -138,17 +153,20 @@
                 <div class="goods-detail">
                   <!-- 属性 -->
                   <ul class="attrs">
-                    <li v-for="item in 3" :key="item.value">
-                      <span class="dt">白色</span>
+                    <li 
+                    v-for="item in goodsList.details.properties" 
+                    :key="item.value">
+                      <span class="dt">{{ item.name }}</span>
 
-                      <span class="dd">纯棉</span>
+                      <span class="dd">{{ item.value }}</span>
 
                     </li>
 
                   </ul>
 
                   <!-- 图片 -->
-
+                  <img v-for="img in goodsList.details.pictures" 
+                  :key="img" :src="img" alt="">
                 </div>
 
               </div>
@@ -157,7 +175,10 @@
 
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
-
+              <!-- 24小时 -->
+               <DetailHot></DetailHot>
+               <!-- 周 -->
+                <DetailHot></DetailHot>
             </div>
 
           </div>
