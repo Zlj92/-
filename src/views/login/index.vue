@@ -1,5 +1,9 @@
 <script setup>
-  import {ref} from 'vue'
+import {ref} from 'vue'
+import {getLoginService} from '@/apis/user'
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
+import { useRouter } from 'vue-router'
 // 校验规则
 const formModel=ref({
   account:'',
@@ -26,6 +30,21 @@ const rules={
       }
     }
   ]
+}
+const formRef=ref(null)
+  const router=useRouter()
+const handleLogin=()=>{
+  const {account,password}=formModel.value
+formRef.value.validate(async(valid)=>{
+if(valid){
+  await getLoginService({account,password})
+  // 消息提示
+  ElMessage({type:'success',message:'登录成功'})
+  // 跳转
+  router.replace({path:'/'})
+}
+
+})
 }
 </script>
 
@@ -61,7 +80,7 @@ const rules={
         <div class="account-box">
           <div class="form">
             <el-form label-position="right" label-width="60px"
-              status-icon :model="formModel" :rules="rules">
+              status-icon :model="formModel" :rules="rules" ref="formRef">
               <el-form-item  label="账户" prop="account">
                 <el-input v-model="formModel.account"/>
               </el-form-item>
@@ -77,7 +96,8 @@ const rules={
 
               </el-form-item>
 
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" 
+              @click="handleLogin">点击登录</el-button>
 
             </el-form>
 
