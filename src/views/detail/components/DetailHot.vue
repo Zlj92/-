@@ -1,14 +1,16 @@
 <script setup>
 import {getHotListService} from '@/apis/detail'
-import {onMounted,ref} from 'vue'
+import {onMounted,ref,computed} from 'vue'
 import { useRoute } from 'vue-router'
+import { defineProps } from 'vue'
 const hotList=ref([])
 const route=useRoute()
 const getHotList=async ()=>{
   const res =await getHotListService(
     {
       id:route.params.id,
-      type:1
+      type: props.hotType,
+      limit:3
     }
   )
   hotList.value=res.data.result
@@ -16,12 +18,22 @@ const getHotList=async ()=>{
 onMounted(()=>{
   getHotList()
 })
+const props=defineProps({
+  hotType:{
+    type:Number
+  }
+})
+const typeMap={
+  1:'24小时榜',
+  2:'周日榜单'
+}
+const hotTitle=computed(()=>typeMap[props.hotType])
 </script>
 
 
 <template>
   <div class="goods-hot">
-    <h3>周日榜单</h3>
+    <h3>{{ hotTitle }}</h3>
 
     <!-- 商品区块 -->
     <RouterLink to="/" class="goods-item" 
