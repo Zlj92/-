@@ -7,9 +7,10 @@ import { lazyPlugin } from './directives'
 import { componentPlugin } from './components'
 import App from './App.vue'
 import router from './router'
+import persist from 'pinia-plugin-persistedstate'
 const app = createApp(App)
-
-app.use(createPinia())
+// 注册持久化插件
+app.use(createPinia().use(persist))
 app.use(router)
 // 全局注册指令
 app.use(lazyPlugin)

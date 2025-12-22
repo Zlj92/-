@@ -1,14 +1,16 @@
 <script setup>
+  import {useUserStore} from '@/stores/user.js'
+  const userStore = useUserStore()
 </script>
 
 <template>
   <nav class="app-topnav">
     <div class="container">
       <ul>
-        <template v-if="false">
+        <template v-if="userStore.userInfo.token">
           <li><a href="javascript:;">
             <i class="iconfont icon-user"></i>
-            周杰伦</a></li>
+            {{ userStore.userInfo.account }}</a></li>
 
           <li>
             <el-popconfirm title="确认退出吗?" 
