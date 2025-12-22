@@ -13,7 +13,8 @@ const router = createRouter({
       {path:'category/:id',component:()=>import('@/views/category/index.vue')},
       {path:'category/sub/:id',
       component:()=>import('@/views/SubCategory/index.vue')
-    }
+    },
+    {path:'/detail/:id',component:()=>import('@/views/detail/index.vue')}
     ]
   },
    {path:'/login',component:()=>import('@/views/login/index.vue')}
