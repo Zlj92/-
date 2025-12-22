@@ -1,9 +1,9 @@
 <script setup>
 import {ref} from 'vue'
-import {getLoginService} from '@/apis/user'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router'
+import {useUserStore} from '@/stores/user'
 // 校验规则
 const formModel=ref({
   account:'',
@@ -33,11 +33,12 @@ const rules={
 }
 const formRef=ref(null)
   const router=useRouter()
+  const userStore=useUserStore()
 const handleLogin=()=>{
   const {account,password}=formModel.value
 formRef.value.validate(async(valid)=>{
 if(valid){
-  await getLoginService({account,password})
+  await userStore.getUserInfo({account,password})
   // 消息提示
   ElMessage({type:'success',message:'登录成功'})
   // 跳转
