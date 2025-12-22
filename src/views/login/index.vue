@@ -1,5 +1,32 @@
 <script setup>
-
+  import {ref} from 'vue'
+// 校验规则
+const formModel=ref({
+  account:'',
+  password:'',
+  agree:false
+})
+const rules={
+  account:[
+    {required:true,message:'用户名不能为空',trigger:'blur'}
+  ],
+  password:[
+    {required:true,message:'密码不能为空',trigger:'blur'},
+    {min:6,max:14,message:'密码长度为6-14个字符',trigger:'blur'}
+  ],
+  agree:[
+    {
+      validator:(rule,value,callback)=>{
+        console.log(value)
+        if(value){
+          callback()
+        }else{
+          callback(new Error('请同意隐私条款和服务条款'))
+        }
+      }
+    }
+  ]
+}
 </script>
 
 
@@ -34,17 +61,17 @@
         <div class="account-box">
           <div class="form">
             <el-form label-position="right" label-width="60px"
-              status-icon>
-              <el-form-item  label="账户">
-                <el-input/>
+              status-icon :model="formModel" :rules="rules">
+              <el-form-item  label="账户" prop="account">
+                <el-input v-model="formModel.account"/>
               </el-form-item>
 
-              <el-form-item label="密码">
-                <el-input/>
+              <el-form-item label="密码" prop="password">
+                <el-input v-model="formModel.password"/>
               </el-form-item>
 
-              <el-form-item label-width="22px">
-                <el-checkbox  size="large">
+              <el-form-item label-width="22px" prop="agree">
+                <el-checkbox  size="large" v-model="formModel.agree">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
 
@@ -110,7 +137,8 @@
       height: 132px;
       width: 100%;
       text-indent: -9999px;
-      background: url("@/assets/images/logo.png") no-repeat center 18px / contain;
+      background: url("@/assets/images/logo.png") no-repeat center 
+      18px / contain;
     }
   }
 
