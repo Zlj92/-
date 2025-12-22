@@ -15,6 +15,7 @@ onMounted(()=>{
 
 <template>
   <div class="home-product">
+    
     <HomePanel :title="cate.name" 
      v-for="cate in goodsList" :key="cate.id">
       <div class="box">

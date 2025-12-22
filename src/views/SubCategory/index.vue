@@ -30,9 +30,20 @@ onMounted(()=>{
 
   getGoodsList()
 })
+// 筛选功能
 const tabChange=()=>{
   resData.value.page=1
   getGoodsList()
+}
+// 无限加载功能
+const disabled=ref(false)
+const load= async()=>{
+  resData.value.page++
+  const res =await getGoodsListService(resData.value) 
+  goodsList.value=[...goodsList.value,...res.data.result.items]
+  if(res.data.result.items.length===0){
+    disabled.value=true
+  }
 }
 </script>
 
@@ -64,7 +75,9 @@ const tabChange=()=>{
 
       </el-tabs>
 
-      <div class="body">
+      <div class="body"  
+      v-infinite-scroll="load" 
+      :infinite-scroll-disabled="disabled" >
          <!-- 商品列表-->
           <GoodsItem 
           v-for="goods in goodsList" :key="goods.id" :goods="goods">
