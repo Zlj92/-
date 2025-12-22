@@ -7,9 +7,13 @@ const getUserInfo = async ({ account, password }) => {
   const res = await getLoginService({ account, password })
   userInfo.value = res.data.result
 }
+const clearUserInfo=()=>{
+  userInfo.value={}
+}
   return {
     userInfo,
-    getUserInfo
+    getUserInfo,
+    clearUserInfo
   }
 },{
   persist:true
