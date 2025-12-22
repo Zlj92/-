@@ -44,7 +44,7 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <ImageView></ImageView>
+              <ImageView :image-list="goodsList.mainPictures"></ImageView>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -177,9 +177,9 @@ onMounted(()=>{
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
               <!-- 24小时 -->
-               <DetailHot :hotType="1"></DetailHot>
+               <DetailHot :hot-type="1"></DetailHot>
                <!-- 周 -->
-                <DetailHot :hotType="2"></DetailHot>
+                <DetailHot :hot-type="2"></DetailHot>
             </div>
 
           </div>
