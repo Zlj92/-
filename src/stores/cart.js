@@ -1,6 +1,6 @@
 import {defineStore} from 'pinia'
 import {ref,computed} from 'vue'
-import {insertCartService,getNewCartListService} from '@/apis/cart'
+import {insertCartService,getNewCartListService,delCartService} from '@/apis/cart'
 import {useUserStore} from '@/stores/user'
 export const useCartStore=defineStore('cart',()=>{
   const cartList=ref([])
@@ -9,7 +9,7 @@ export const useCartStore=defineStore('cart',()=>{
   const addCart=async (goods)=>{
     if(isLogin.value){
       await insertCartService(goods.skuId,goods.count)
-      cartList.value=await getNewCartListService().data.result
+     getNewList()
     }else{
     const item=cartList.value.find(item=>item.skuId===goods.skuId)
     if(item){
@@ -19,9 +19,23 @@ export const useCartStore=defineStore('cart',()=>{
     }
   }}
   // 删除购物车商品
-  const delCart = (skuId) => {
-    cartList.value = cartList.value.filter(item => item.skuId !== skuId)
+  const delCart = async(skuId) => {
+   if(isLogin.value){
+    await delCartService([skuId])
+    // 重新渲染列表
+    getNewList()
+   }else{
+     cartList.value = cartList.value.filter(item => item.skuId !== skuId)
+   }
   }
+// 封装渲染列表函数
+const getNewList=async ()=>{
+ cartList.value=await getNewCartListService().data.result
+}
+// 清除购物车
+const clearCart=()=>{
+  cartList.value=[]
+}
   // 计算总数
  const totalCount = computed(()=>{
   return cartList.value.reduce((sum,item)=>sum+item.count,0)
@@ -63,6 +77,8 @@ const selectedPrice=computed(()=>{
     isCheckedAll,
     allCheck,
     selectedCount,
-    selectedPrice
+    selectedPrice,
+    clearCart,
+    getNewList
   }
 },{persist:true})
