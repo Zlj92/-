@@ -1,5 +1,6 @@
 <script setup>
 import {useCateStore} from '@/stores/category'
+import HeaderCart from './HeaderCart.vue'
 const cateStore=useCateStore()
 </script>
 
@@ -28,7 +29,7 @@ const cateStore=useCateStore()
       </div>
 
       <!-- 头部购物车 -->
-      
+      <HeaderCart></HeaderCart>
     </div>
 
   </header>

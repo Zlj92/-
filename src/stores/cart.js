@@ -1,5 +1,5 @@
 import {defineStore} from 'pinia'
-import {ref} from 'vue'
+import {ref,computed} from 'vue'
 export const useCartStore=defineStore('cart',()=>{
   const cartList=ref([])
   const addCart=(goods)=>{
@@ -10,8 +10,23 @@ export const useCartStore=defineStore('cart',()=>{
       cartList.value.push(goods)
     }
   }
+  // 删除购物车商品
+  const delCart = (skuId) => {
+    cartList.value = cartList.value.filter(item => item.skuId !== skuId)
+  }
+  // 计算总数
+ const totalCount = computed(()=>{
+  return cartList.value.reduce((sum,item)=>sum+item.count,0)
+  })
+  // 计算总价
+   const totalPrice = computed(()=>{
+  return cartList.value.reduce((sum,item)=>sum+item.count * item.price,0)
+  })
   return{
     cartList,
-    addCart
+    addCart,
+    delCart,
+    totalCount,
+    totalPrice
   }
 },{persist:true})
