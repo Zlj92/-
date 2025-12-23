@@ -22,11 +22,17 @@ export const useCartStore=defineStore('cart',()=>{
    const totalPrice = computed(()=>{
   return cartList.value.reduce((sum,item)=>sum+item.count * item.price,0)
   })
+  // 单选框
+  const singleCheck=(skuId,selected)=>{
+    const item=cartList.value.find((item)=>item.skuId===skuId)
+    item.selected=selected
+  }
   return{
     cartList,
     addCart,
     delCart,
     totalCount,
-    totalPrice
+    totalPrice,
+    singleCheck
   }
 },{persist:true})
