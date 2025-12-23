@@ -1,7 +1,11 @@
 <script setup>
   import {ref} from 'vue'
-  import {createOrderService} from '@/apis/checkout'
+  import {createOrderService,addOrderService} from '@/apis/checkout'
+import { useCartStore} from '@/stores/cart'
 import {onMounted} from 'vue'
+import {useRouter} from 'vue-router'
+const cartStore=useCartStore()
+const router=useRouter()
 const checkInfo = ref({})  // 订单对象
 const curAddress = ref({})  // 地址对象
 const getOrderInfo=async()=>{
@@ -23,6 +27,27 @@ const confirm=()=>{
   show.value=false
   curAddress.value=activeAddress.value
   activeAddress.value={}
+}
+const addOrder=async()=>{
+  const res =await addOrderService({
+   deliveryTimeType: 1,
+    payType: 1,
+    payChannel: 1,
+    buyerMessage: '',
+    goods: checkInfo.value.goods.map(item => {
+      return {
+        skuId: item.skuId,
+        count: item.count
+      }
+    }),
+    addressId: curAddress.value.id
+  })
+  const orderId=res.data.result.id
+  router.push({
+    path:'/pay',
+    query:{id:orderId}
+  })
+  cartStore. getNewList()
 }
 </script>
 
@@ -179,7 +204,8 @@ const confirm=()=>{
 
         <!-- 提交订单 -->
         <div class="submit">
-          <el-button type="primary" size="large" >提交订单</el-button>
+          <el-button type="primary" size="large" 
+          @click="addOrder">提交订单</el-button>
 
         </div>
 
