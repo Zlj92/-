@@ -7,7 +7,7 @@
         <h4>我的账户</h4>
 
         <div class="links">
-          <RouterLink to="/member/user">个人中心</RouterLink>
+          <RouterLink to="/member">个人中心</RouterLink>
 
         </div>
 
