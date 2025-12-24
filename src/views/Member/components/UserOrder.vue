@@ -15,7 +15,11 @@ onMounted(()=>{
   getOrderList()
 })
 // tab列表
-
+const tabCahnge=(type)=>{
+  console.log(type)
+  params.value.orderState=type
+  getOrderList()
+}
 const tabTypes = [
   { name: 'all', label: '全部订单' },
   { name: 'unpay', label: '待付款' },
@@ -33,7 +37,7 @@ const tabTypes = [
   <div class="order-container">
     <el-tabs>
       <!-- tab切换 -->
-      <el-tab-pane v-for="item in tabTypes" 
+      <el-tab-pane v-for="item in tabTypes" @tab-change="tabCahnge"
       :key="item.name" :label="item.label" />
 
       <div class="main-container">
