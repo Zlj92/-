@@ -18,11 +18,25 @@ const router = createRouter({
     {path:'/cartlist',component:()=>import('@/views/CartList/index.vue')},
     {path:'/checkout',component:()=>import('@/views/checkout/index.vue')},
     {path:'/pay',component:()=>import('@/views/pay/index.vue')},
-    {path:'payback',component:()=>import('@/views/PayBack/PayBack.vue')}
+    {path:'payback',component:()=>import('@/views/PayBack/PayBack.vue')},
+    {
+      path: '/member',
+      component: () => import('@/views/Member/index.vue'),
+      redirect: '/member/user',
+      children: [
+        {
+          path: '',
+          component: () => import('@/views/Member/components/UserInfo.vue')
+        },
+        {
+          path: 'order',
+          component: () => import('@/views/Member/components/UserOrder.vue')
+        }
+      ]
+    }
     ]
   },
    {path:'/login',component:()=>import('@/views/login/index.vue')}
-
   ],
   scrollBehavior(){
     return{top:0}
